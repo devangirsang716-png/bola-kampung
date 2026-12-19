@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>BOLA KAMPUNG.ID — Liga Sepak Bola Kampung</title>
+<style>
+:root{--bg:#0b0b0c;--panel:#171719;--panel2:#202023;--gold:#e5b94f;--gold2:#f4d783;--muted:#a5a5aa;--line:#303034;--green:#55c58a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f7;font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101012ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;letter-spacing:.5px;font-size:21px}.brand span{color:var(--gold)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.tab{background:none;border:0;color:#ddd;padding:9px 11px;border-radius:8px;cursor:pointer;font-weight:700}nav button:hover,nav button.active,.tab.active{background:#3a301b;color:var(--gold2)}
+.wrap{max-width:1100px;margin:auto;padding:24px 20px 60px}
+.hero{border:1px solid #6a5425;border-radius:18px;padding:30px;background:radial-gradient(circle at 85% 15%,#59451d 0,transparent 35%),linear-gradient(120deg,#211c12,#121214 65%);position:relative;overflow:hidden}
+.kicker{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.03;margin:12px 0}.hero h1 span{color:var(--gold)}.hero p{color:#c7c4bc;max-width:560px;line-height:1.6}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;border-radius:9px;padding:12px 16px;font-weight:800;cursor:pointer;background:var(--gold);color:#16130b}.btn.secondary{background:#29292d;color:#eee;border:1px solid #45454a}
+.section{margin-top:28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.section h2{font-size:21px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:26px;color:var(--gold);margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.club{display:flex;align-items:center;gap:12px}.crest{width:48px;height:48px;border-radius:12px;background:#332a17;color:var(--gold2);display:grid;place-items:center;font-size:22px;font-weight:900;border:1px solid #665124}.club h3{margin:0 0 5px;font-size:15px}.club p{margin:0;color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--muted);font-size:11px;letter-spacing:.7px}td,th{padding:13px 10px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}.rank{color:var(--gold);font-weight:900}.positive{color:var(--green)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}.search{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#111;color:white;margin-bottom:13px}
+.player{display:flex;justify-content:space-between;align-items:center;gap:10px}.player b{display:block}.player small{color:var(--muted)}.price{color:var(--gold);font-weight:900;white-space:nowrap}
+.match{display:flex;justify-content:space-between;align-items:center;gap:12px}.match .teams{font-weight:800}.match small{color:var(--muted)}.tag{font-size:10px;color:var(--gold2);border:1px solid #695526;padding:5px 7px;border-radius:20px}
+footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:24px;font-size:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.wrap{padding:17px 14px 45px}.hero{padding:23px 19px}table{font-size:12px}td,th{padding:11px 6px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">⚽ BOLA <span>KAMPUNG.ID</span></div><nav>
+<button class="active" onclick="show('beranda',this)">Beranda</button>
+<button onclick="show('klasemen',this)">Klasemen</button>
+<button onclick="show('klub',this)">Klub</button>
+<button onclick="show('pemain',this)">Pemain</button>
+<button onclick="show('transfer',this)">Transfer</button>
+</nav></div></header>
+<main class="wrap">
+<section id="beranda" class="page">
+<div class="hero"><div class="kicker">SATU KAMPUNG, SATU KEBANGGAAN</div><h1>SEPAK BOLA<br><span>DIMULAI DARI KAMPUNG.</span></h1><p>Tempat berkumpulnya klub, pemain, dan pecinta sepak bola kampung. Pantau klasemen, kenali para pemain, dan ikuti kabar bursa transfer.</p><div class="hero-actions"><button class="btn" onclick="show('klasemen',document.querySelectorAll('nav button')[1])">Lihat Klasemen</button><button class="btn secondary" onclick="show('klub',document.querySelectorAll('nav button')[2])">Jelajahi Klub</button></div></div>
+<div class="stats"><div class="stat"><small>Klub Terdaftar</small><strong>8</strong></div><div class="stat"><small>Pemain</small><strong>176</strong></div><div class="stat"><small>Pertandingan</small><strong>24</strong></div><div class="stat"><small>Musim</small><strong>2026</strong></div></div>
+<div class="section"><div class="section-head"><div><h2>🔥 Pertandingan Mendatang</h2><p>Jadwal contoh untuk Liga Kampung</p></div><span class="tag">PEKAN 5</span></div>
+<div class="grid"><div class="card match"><div><small>Sabtu • 15.30</small><div class="teams">Garuda Muda vs Putra Desa</div></div><span class="tag">BELUM MAIN</span></div><div class="card match"><div><small>Minggu • 16.00</small><div class="teams">PS Kampung Baru vs Bintang Timur</div></div><span class="tag">BELUM MAIN</span></div><div class="card match"><div><small>Minggu • 15.30</small><div class="teams">Rajawali FC vs Satria Utara</div></div><span class="tag">BELUM MAIN</span></div></div></div>
+<div class="section"><div class="section-head"><div><h2>🏆 Papan Atas Klasemen</h2><p>Tiga klub teratas sementara</p></div></div><div class="card"><table><thead><tr><th>#</th><th>KLUB</th><th>MAIN</th><th>POIN</th></tr></thead><tbody><tr><td class="rank">1</td><td>Garuda Muda</td><td>4</td><td><b>10</b></td></tr><tr><td class="rank">2</td><td>Putra Desa</td><td>4</td><td><b>9</b></td></tr><tr><td class="rank">3</td><td>Rajawali FC</td><td>4</td><td><b>8</b></td></tr></tbody></table></div></div>
+</section>
+<section id="klasemen" class="page" hidden><div class="section-head"><div><h2>🏆 Klasemen Liga Kampung</h2><p>Musim 2026 • Data contoh</p></div></div><div class="card"><table><thead><tr><th>POS</th><th>KLUB</th><th>MAIN</th><th>MENANG</th><th>SG</th><th>POIN</th></tr></thead><tbody id="standings"></tbody></table></div></section>
+<section id="klub" class="page" hidden><div class="section-head"><div><h2>🛡️ Daftar Klub</h2><p>Kenali tim-tim peserta liga</p></div></div><div class="grid" id="clubs"></div></section>
+<section id="pemain" class="page" hidden><div class="section-head"><div><h2>⭐ Market Pemain</h2><p>Daftar pemain dan nilai pasar contoh</p></div></div><input class="search" id="playerSearch" placeholder="Cari nama pemain atau klub..." oninput="renderPlayers()"><div class="grid" id="players"></div></section>
+<section id="transfer" class="page" hidden><div class="section-head"><div><h2>🔄 Bursa Transfer</h2><p>Contoh kabar perpindahan pemain</p></div></div><div class="grid"><div class="card"><span class="tag">RESMI</span><h3>Andi Saputra</h3><p style="color:#bbb">Putra Desa → Garuda Muda</p><b class="price">Rp 5.000.000</b></div><div class="card"><span class="tag">RUMOR</span><h3>Rizky Ramadhan</h3><p style="color:#bbb">Rajawali FC → Bintang Timur</p><b class="price">Rp 3.500.000</b></div><div class="card"><span class="tag">RESMI</span><h3>Fajar Maulana</h3><p style="color:#bbb">Satria Utara → PS Kampung Baru</p><b class="price">Rp 2.000.000</b></div></div><p class="note">Informasi klub, pemain, jadwal, dan nilai transfer di halaman ini hanyalah data contoh. Ganti dengan data liga kamu sendiri.</p></section>
+</main><footer>© 2026 BOLA KAMPUNG.ID • Dibuat untuk pecinta sepak bola kampung ⚽</footer>
+<script>
+const teams=[["Garuda Muda","GM","10"],["Putra Desa","PD","9"],["Rajawali FC","RF","8"],["Bintang Timur","BT","7"],["PS Kampung Baru","KB","6"],["Satria Utara","SU","4"],["Tunas Jaya","TJ","3"],["Mekar FC","MF","1"]];
+const players=[["Andi Saputra","Garuda Muda","Penyerang","Rp 5.000.000"],["Rizky Ramadhan","Rajawali FC","Gelandang","Rp 3.500.000"],["Fajar Maulana","PS Kampung Baru","Bek","Rp 2.000.000"],["Dimas Pratama","Putra Desa","Kiper","Rp 2.500.000"],["Beni Kurniawan","Bintang Timur","Bek","Rp 1.800.000"],["Ilham Akbar","Satria Utara","Penyerang","Rp 3.000.000"]];
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('standings').innerHTML=teams.map((t,i)=>`<tr><td class="rank">${i+1}</td><td>${t[0]}</td><td>4</td><td>${[3,3,2,2,2,1,1,0][i]}</td><td>+${8-i}</td><td><b>${t[2]}</b></td></tr>`).join('');
+document.getElementById('clubs').innerHTML=teams.map(t=>`<div class="card club"><div class="crest">${t[1]}</div><div><h3>${t[0]}</h3><p>Klub peserta • Liga Kampung 2026</p></div></div>`).join('');
+function renderPlayers(){let q=(document.getElementById('playerSearch').value||'').toLowerCase();document.getElementById('players').innerHTML=players.filter(p=>p.join(' ').toLowerCase().includes(q)).map(p=>`<div class="card player"><div><b>${p[0]}</b><small>${p[1]} • ${p[2]}</small></div><div class="price">${p[3]}</div></div>`).join('')||'<p>Pemain tidak ditemukan.</p>'}
+renderPlayers();
+</script>
+</body></html>
